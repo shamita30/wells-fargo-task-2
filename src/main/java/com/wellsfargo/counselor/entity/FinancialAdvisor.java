@@ -1,16 +1,21 @@
 package com.wellsfargo.counselor.entity;
 
-
+import jakarta.persistence.CascadeType;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
+import jakarta.persistence.OneToMany;
+import jakarta.persistence.Table;
+import java.util.List;
 
 @Entity
-public class Advisor {
+@Table(name = "financial_advisor")
+public class FinancialAdvisor {
 
     @Id
-    @GeneratedValue()
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
     private long advisorId;
 
     @Column(nullable = false)
@@ -28,11 +33,13 @@ public class Advisor {
     @Column(nullable = false)
     private String email;
 
-    protected Advisor() {
+    @OneToMany(mappedBy = "financialAdvisor", cascade = CascadeType.ALL)
+    private List<Client> clients;
 
+    protected FinancialAdvisor() {
     }
 
-    public Advisor(String firstName, String lastName, String address, String phone, String email) {
+    public FinancialAdvisor(String firstName, String lastName, String address, String phone, String email) {
         this.firstName = firstName;
         this.lastName = lastName;
         this.address = address;
@@ -40,7 +47,7 @@ public class Advisor {
         this.email = email;
     }
 
-    public Long getAdvisorId() {
+    public long getAdvisorId() {
         return advisorId;
     }
 
@@ -82,5 +89,13 @@ public class Advisor {
 
     public void setEmail(String email) {
         this.email = email;
+    }
+
+    public List<Client> getClients() {
+        return clients;
+    }
+
+    public void setClients(List<Client> clients) {
+        this.clients = clients;
     }
 }
